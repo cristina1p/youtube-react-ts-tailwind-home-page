@@ -1,0 +1,31 @@
+1. main.tsx - React entry point
+App.tsx - Main React Component
+index.tsx - Tailwind imports, global styles, resets
+App.css - Component specific, custom css, overrides, optional with Tailwind!!
+
+
+2. Tailwind 3 vs Tailwind 4
+CSS loaded from "index.html" <link> tag VS loaded through import in 'main.tsx' !!
+    <link> tag (directly in index.html) vs vite bundler
+import "./App.css"; import if we want custom css
+
+
+3. <img src="" alt =""></img> // there isn't 'image' tag
+<a href=""></a>
+
+// ==============================================================================
+
+
+4. cva - class-variance-authority(library)
+A component with multiple variants like size and color
+Final class string = 
+base classes 
++ chosen variant classes
++ default variant classes(only when missing)
+
+// ==============================================================================
+
+
+4. 'cn' adds a new className 
+<button className={cn(buttonStyles(), className)} /> 
+
