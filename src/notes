@@ -1,31 +1,86 @@
 1. main.tsx - React entry point
-App.tsx - Main React Component
-index.tsx - Tailwind imports, global styles, resets
-App.css - Component specific, custom css, overrides, optional with Tailwind!!
-
+   App.tsx - Main React Component
+   index.tsx - Tailwind imports, global styles, resets
+   App.css - Component specific, custom css, overrides, optional with Tailwind!!
 
 2. Tailwind 3 vs Tailwind 4
-CSS loaded from "index.html" <link> tag VS loaded through import in 'main.tsx' !!
-    <link> tag (directly in index.html) vs vite bundler
-import "./App.css"; import if we want custom css
-
+   CSS loaded from "index.html" <link> tag VS loaded through import in 'main.tsx' !!
+   <link> tag (directly in index.html) vs vite bundler
+   import "./App.css"; import if we want custom css
 
 3. <img src="" alt =""></img> // there isn't 'image' tag
-<a href=""></a>
+   <a href=""></a>
 
 // ==============================================================================
-
 
 4. cva - class-variance-authority(library)
-A component with multiple variants like size and color
-Final class string = 
-base classes 
-+ chosen variant classes
-+ default variant classes(only when missing)
+   A component with multiple variants like size and color
+   Final class string =
+   base classes
+
+- chosen variant classes
+- default variant classes(only when missing)
 
 // ==============================================================================
 
+5. 'cn' adds a new className
+   <button className={cn(buttonStyles(), className)} />
 
-4. 'cn' adds a new className 
-<button className={cn(buttonStyles(), className)} /> 
+6. Tailwind knows this 'bg-red-500'
 
+7. 'border'(alone) - "sets border-width:1px"
+
+8. Only show this section if the button is not clicked
+   className={`shrink-0 md:gap-2 ${showFullWidthSearch ? "hidden" : "flex"}`}
+   If this 'showFullWidthSearch'- true, then section: hidden, otherwise: show
+
+9. 'md: flex'- apply ${flex} starting from md breakpoints
+   The class does nothing before 768px
+   sm : 640px
+   md : 768px
+   lg : 1024px
+   xl : 1280px
+   2xl : 1256px
+
+10. When click on search icon to get a full screen of 'search bar'
+
+// ==============================================================================
+
+11. <button type="button"></button> Vs <button type="submit"></button>
+    Write correct type to not trigger 'refresh' of the page.
+
+Case: click on submit button do not trigger a refresh
+<forrm onSubmit={handleSubmit}>
+<button type="submit"></button>
+
+</form>
+
+type="submit" + preventDefault() - triggers JS logic without refreshing
+type="button" - safe for any button click without page reload
+
+12. Insted of hardcoding button, pass them as 'prop' - {categories} to <Component>
+
+// categories - prop name = // local variable - {categories}
+<CategoryPills categories={categories} />
+
+// ==============================================================================
+
+13. To show an element some of the time - use state variables (useState)
+
+14. <div ref={containerRef}>
+    This tells React: when 'div' is mounted in DOM, store a reference to it in : containerRef.current
+    - Before render: containerRef.current === null
+    - After component mounts: containerRef.current === <div>...</div>
+    - Component unmounts: containerRef.current === null
+
+'scrollWidth' = `total` width of all content inside, includind the part that is hidding
+'clientWidth' = `visible` width of the container
+
+'width' = visible area
+'edge' = total content
+'edge-width' = maximum scroll distance
+
+15. useEffect(() => {},[categories, translate])
+    Runs this effect after the component mounts and whenever any of these values change
+
+16. 'Thumbnail' - static preview image of the video
