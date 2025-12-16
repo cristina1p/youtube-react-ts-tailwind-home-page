@@ -1,12 +1,12 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps } from "react";
-import { cn } from "../lib/utils";
 
 const buttonStyles = cva(["transition-colors"], {
   variants: {
     option: {
       default: ["bg-secondary", "hover:bg-secondary-hover"],
       ghost: ["hover:bg-gray-100"],
+      dark: ["bg-secondary-dark hover:bg-secondary-dark-hover text-secondary"],
     },
     size: {
       default: ["rounded", "p-2"],
@@ -29,6 +29,8 @@ const buttonStyles = cva(["transition-colors"], {
 
 type ButtonProps = VariantProps<typeof buttonStyles> & ComponentProps<"button">;
 
+import { twMerge } from "tailwind-merge";
+
 export function Button({
   option: variant,
   size,
@@ -38,7 +40,7 @@ export function Button({
   return (
     <button
       {...props}
-      className={cn(buttonStyles({ option: variant, size }), className)}
+      className={twMerge(buttonStyles({ option: variant, size }), className)}
     />
   );
 }
