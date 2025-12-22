@@ -2,6 +2,7 @@ import { ArrowLeft, Bell, Menu, Mic, Search, Upload, User } from "lucide-react";
 import Logo from "../assets/Logo.png";
 import { Button } from "../components/Button";
 import { useState } from "react";
+import { useSidebarContext } from "../contexts/SidebarContext";
 
 export function PageHeader() {
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -10,26 +11,13 @@ export function PageHeader() {
   };
 
   const [showFullWidthSearch, setShowFullWidthSearch] = useState(false);
+
+  // Use 'Sidebar' context
+  // const { toggle } = useSidebarContext();
+
   return (
     <div className="flex gap-10 lg:20 justify-between pt-2 mb-6 mx-4">
-      <div
-        className={`gap-4 items-center shrink-0 ${
-          showFullWidthSearch ? "hidden" : "flex"
-        }`}
-      >
-        <Button type="button">
-          <Menu />
-        </Button>
-        <a
-          onClick={(e) => {
-            e.preventDefault();
-          }}
-          href=""
-        >
-          <img src={Logo} className="h-6"></img>
-        </a>
-      </div>
-
+      <PageHeaderFirstSection hidden={showFullWidthSearch} />
       <form
         onSubmit={handleSubmit}
         className={`gap-4 grow justify-center ${
@@ -92,6 +80,34 @@ export function PageHeader() {
           <User />
         </Button>
       </div>
+    </div>
+  );
+}
+
+type PageHeaderFirstSectionProps = {
+  hidden?: boolean;
+};
+
+export function PageHeaderFirstSection({
+  hidden = false,
+}: PageHeaderFirstSectionProps) {
+  const { toggle } = useSidebarContext();
+
+  return (
+    <div
+      className={`gap-4 items-center shrink-0 ${hidden ? "hidden" : "flex"}`}
+    >
+      <Button onClick={toggle} type="button">
+        <Menu />
+      </Button>
+      <a
+        onClick={(e) => {
+          e.preventDefault();
+        }}
+        href=""
+      >
+        <img src={Logo} className="h-6"></img>
+      </a>
     </div>
   );
 }

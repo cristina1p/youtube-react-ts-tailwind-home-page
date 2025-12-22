@@ -111,3 +111,62 @@ type="button" - safe for any button click without page reload
 
     '<video ref={videoRef}>'
     Attach 'videoRef' so we can control it from the code
+
+20.       <div className="whitespace-nowrap overflow-hidden text-ellipsis">
+
+    The 'width' of this tag will be taken from it's parent
+
+// ==============================================================================
+
+21. 'children' - a special prop that contains whatever you place between a component's openinng and closing tag
+    <SidebarSection>
+    <SidebarItem />
+    <SidebarItem />
+    </SidebarSection>
+    Inside 'SidebarSection' it becomes 'props.children'
+
+        'children' CAN BE:
+
+    <Component>Text</Component> // string
+    <Component>{45}</Component> // number
+    <Component><Item/></Component> // single element
+    <Component><Item/><Item/></Component> // multiple elements
+    <Component>{items.map(...)}</Component> // array of elements, ! this may crash and we use ==>
+
+==> 'React.Children' , 'Children.toArray(children)'
+
+22. onClick={(e) => setIsExpanded((e) => !e)}
+    'Negation' is needed because the goal is to change the 'boolean' state
+
+23. 'useContext'
+    // 1.Create the context
+    import {createContext} from 'react'
+    export const ThemeContext = createContext('light')
+
+                    // 2.Wrap component with Provider
+                    import {ThemeContext} from "./ThemeContext"
+                function App(){
+            return(
+
+        <ThemeContext.Provider value="dark">
+        <Header/>
+        <Content/>
+        <ThemeContext.Provider/>
+        )
+        }
+        'dark' is what all child components will get from 'context'
+
+        // 3.Consume the 'context' in a child component
+        import {useContext} from 'react'
+        import {ThemeContext} from "./ThemeContext"
+
+        function Header(){
+            const theme = useContext(ThemeContext)
+            return <div>Current theme: {theme}</div>
+        }
+
+// ==============================================================================
+24. 'SidebarContext'
+    // 1. Create the 'SidebarContext' with all needed functions
+    // 2. Wrap 'App' using 'SidebarContext'
+    // 3. Apply/Use 'context' for any 'child' inside 'App'
